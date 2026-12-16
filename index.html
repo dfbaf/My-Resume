@@ -1,287 +1,535 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Danial Fahim - Data Scientist</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Danial Fahim Abdullah Fakri — Data Automation Specialist & Data Analyst. Python, SQL, Power Platform, Power BI." />
+  <title>Danial Fahim — Data Automation & Analytics</title>
 
-  <link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="image/favicon-16x16.png">
-  <link rel="manifest" href="image/site.webmanifest">
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="image/favicon-16x16.png" />
+  <link rel="manifest" href="image/site.webmanifest" />
+
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Danial Fahim Abdullah Fakri<span aria-label="sparkles">✨</span></h1>
-      <p class="subtitle">Data Scientist | Data Analyst | Data Processing Specialist | Automation</p>
-      <p class="contact-info">
-        <span>
-          <i class="fas fa-envelope"></i> dfahim7@gmail.com
-        </span> |
-        <a href="tel:+60183445083"><i class="fas fa-phone"></i> +60183445083</a>
-      </p>
-      <div class="social-links">
-        <a href="https://github.com/dfbaf" target="_blank" aria-label="GitHub">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/danialfahim/" target="_blank" aria-label="LinkedIn">
-          <i class="fab fa-linkedin"></i> LinkedIn
-        </a>
-        <a href="https://www.kaggle.com/dfbaf77" target="_blank" aria-label="Kaggle">
-          <i class="fab fa-kaggle" style="color:#20beff;"></i> Kaggle
-        </a>
-      </div>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Danial Fahim — home">
+        <span class="brand-mark">D</span>
+        <span class="brand-text">Danial&nbsp;Fahim</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#summary" data-nav>Summary</a></li>
+        <li><a href="#skills" data-nav>Skills</a></li>
+        <li><a href="#experience" data-nav>Experience</a></li>
+        <li><a href="#education" data-nav>Education</a></li>
+        <li><a href="#highlights" data-nav>Highlights</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </li>
+      </ul>
+    </nav>
   </header>
 
-  <nav class="navbar">
-    <ul>
-      <li><a href="#summary"><i class="fas fa-user"></i> Summary</a></li>
-      <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
-      <li><a href="#skills"><i class="fas fa-tools"></i> Skills</a></li>
-      <li><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></li>
-      <li><a href="#highlights"><i class="fas fa-project-diagram"></i> Highlights</a></li>
-    </ul>
-  </nav>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow"><span class="dot"></span> Available for data automation & analytics roles</p>
+        <h1 id="hero-title" class="hero-title">
+          Turning messy workflows into
+          <span class="grad">clean, automated systems.</span>
+        </h1>
+        <p class="hero-sub">
+          I'm <strong>Danial Fahim Abdullah Fakri</strong> — a data professional with a foundation in
+          actuarial science &amp; applied mathematics, building automation with Python, SQL,
+          Power Automate, and Power BI across government, insurance, retail, and media.
+        </p>
 
-  <main class="container">
-    <section id="summary" data-aos="fade-up">
-      <h2><i class="fas fa-user"></i> Summary</h2>
-    <p>
-      I am a highly driven graduate in Actuarial Science and Mathematics with a strong passion for
-      audience behavior across AM/FM, DAB+, and digital platforms. In this role, I collaborate
-      with stakeholders to uncover insights using Python, Power BI, Excel, and VBA, contributing
-      to data-driven decisions and strategies for the media industry.
-    </p>
-    <p>
-      I graduated with a degree in <b>Actuarial Science and Mathematics</b>, driven by a strong passion
-      for Data Science. My career journey began as a <b>Statistician</b> at the Department of Statistics
-      Malaysia, followed by an internship in the pricing department at Zurich. Additionally, I
-      gained extensive experience as a <b>Data Processing Specialist</b> at NielsenIQ, where I
-      developed expertise in managing and processing large datasets.
-    </p>
-    <p>
-      With a deep ambition to become a leading professional in <b>Data Science</b>, I am actively
-      working toward certification in data analytics and IT to enhance my technical skills. My goal
-      is to continue applying my knowledge and capabilities in <b>Data Science</b> to solve complex
-      challenges, uncover insights, and improve business performance through advanced analytics
-      and automation techniques.
-    </p>
-    </section>
-
-    
-    <section id="education" data-aos="fade-up">
-      <h2><i class="fas fa-graduation-cap"></i> Education</h2>
-      <ul>
-        <li>
-          <h3>Master of Science in Applied Mathematics</h3>
-          <p>Universiti Teknologi MARA (UiTM) Shah Alam | Mar 2021 - Feb 2022</p>
-        </li>
-        <li>
-          <h3>Bachelor of Science (Hons.) Actuarial Science</h3>
-          <p>Universiti Teknologi MARA (UiTM) Shah Alam | Mar 2018 - Aug 2020</p>
-        </li>
-        <li>
-          <h3>Diploma in Actuarial Science</h3>
-          <p>Universiti Teknologi MARA (UiTM) Tapah | Sep 2016 - Jan 2018</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="skills" data-aos="fade-up">
-      <h2><i class="fas fa-tools"></i> Skills</h2>
-      <ul class="skills-columns">
-        <li>
-          <h3>Programming</h3>
-          <ul>
-            <li>Python</li>
-            <li>SQL</li>
-            <li>VBA</li>
-            <li>C++</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Visualization</h3>
-          <ul>
-            <li>Power BI</li>
-            <li>Tableau</li>
-            <li>Seaborn</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Automation</h3>
-          <ul>
-            <li>Selenium</li>
-            <li>Power Automate</li>
-            <li>UiPath</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Cloud</h3>
-          <ul>
-            <li>GCP</li>
-            <li>MS Azure</li>
-            <li>AWS</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
-    
-  <section id="experience" data-aos="fade-up">
-  <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
-  
-  <div class="job">
-    <h3>AIA Shared Services</h3>
-    <h4 class="job-title">Data Automation Specialist | AU & NZ Team | Cyberjaya/Putrajaya | Dec 2025 – Present</h4>
-    <ul>
-      <li>Designed and deployed <strong>Power Automate RPA workflows</strong> to eliminate manual tasks and integrate seamlessly with <strong>Power Query</strong> outputs, significantly improving process efficiency.</li>
-      <li>Automated <strong>daily and monthly reporting</strong> using <strong>Power BI</strong>, replacing manual exports with timely, accurate insights.</li>
-      <li>Leading the <strong>migration of Excel VBA-based solutions to Microsoft Power Platform</strong>, targeting completion by <strong>end of Q1 2026</strong> to enhance scalability, security, and maintainability.</li>
-      <li>Partnered with operations teams to analyze business processes and implement <strong>end-to-end automation solutions</strong> that reduced turnaround time and operational risk.</li>
-      <li>Redesigned legacy and BAU processes within the <strong>Microsoft ecosystem (Power Automate, Power BI, SharePoint, Excel)</strong> to ensure consistency, auditability, and sustainability.</li>
-      <li>Leveraged <strong>Power Query and SQL</strong> for advanced data retrieval, cleansing, and transformation to power both automated reporting and ad-hoc analytics.</li>
-      <li>Supported cross-functional teams with ad-hoc requests through <strong>low-code automation</strong>, reducing manual effort and error rates.</li>
-      <li>Built robust automations using <strong>Power Automate connectors, approval flows, and cloud integrations</strong> to improve accuracy, compliance, and user experience.</li>
-      <li>Championing <strong>continuous improvement and documentation</strong>: all solutions are <strong>version-controlled</strong> and structured for refinement, establishing <strong>CI/CD-like practices</strong> in the Power Platform environment.</li>
-      <li>Applied deep expertise in <strong>Excel VBA, Power BI, Power Query, and SharePoint</strong> to optimize workflows, dashboards, and data pipelines.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <h3>GfK – An NIQ Company</h3>
-    <h4 class="job-title">Data Analyst | AU & NZ Media Measurement | KL Eco City | Feb 2025 – Present</h4>
-    <ul>
-      <li>Lead data analysis for radio audience measurement across AM/FM, DAB+, and digital platforms in Australia and New Zealand.</li>
-      <li>Analyze multi-source data (e-diaries, phone surveys, wearable <strong>PPM tracking</strong>) to uncover listener behavior trends.</li>
-      <li>Integrate self-reported and passive data to improve <strong>data accuracy and insight reliability</strong>.</li>
-      <li>Deliver key metrics (reach, TSL, ratings) via <strong>Python, Power BI, Excel, and VBA</strong> dashboards for stakeholders.</li>
-      <li>Collaborate with internal teams and vendors to coordinate data collection, validate survey completions, and benchmark results.</li>
-      <li>Ensure high standards of <strong>data quality and reporting reliability</strong> across all outputs.</li>
-      <li>Segment audiences by region, age, ethnicity, and lifestyle using <strong>analytical segmentation techniques</strong>.</li>
-      <li>Enhance processes by developing <strong>scalable tools and methodologies</strong> to improve efficiency.</li>
-      <li>Manage online sampling, quotas, and panel monitoring to maintain <strong>representative respondent panels</strong>.</li>
-      <li>Document workflows to ensure <strong>consistency, knowledge sharing, and scalability</strong>.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <h3>NIQ</h3>
-    <h4 class="job-title">Data Processing Specialist | Global Retailer Front End (GRFE) | Bandar Sunway | Nov 2022 – Jan 2025</h4>
-    <ul>
-      <li>Led <strong>ETL processes</strong> for large-scale retail datasets (transactions, barcodes, pricing) using <strong>big data technologies</strong>.</li>
-      <li>Engineered <strong>robust ETL pipelines</strong> to aggregate items and compute product-level metrics (quantity, total price).</li>
-      <li>Optimized data workflows for seamless transfer to validation teams using <strong>big data frameworks</strong>.</li>
-      <li>Created and deployed <strong>automation scripts</strong> to streamline data processing, enhancing efficiency and accuracy.</li>
-      <li>Served as technical liaison for commercial inquiries, delivering <strong>data-driven solutions</strong>.</li>
-      <li>Identified and resolved <strong>data integrity and pipeline issues</strong> in large-scale datasets.</li>
-      <li>Executed complex daily <strong>ETL tasks</strong> on schedule, ensuring operational continuity.</li>
-      <li>Improved the <strong>Consumer Information Platform (CIP)</strong> by identifying gaps in data validation processes.</li>
-      <li>Ensured compliance with <strong>Standard Operating Procedures (SOPs)</strong> through precise feedback to country teams.</li>
-      <li>Collaborated with Operations and Enablement teams to deliver <strong>efficient big data solutions</strong> meeting client needs.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <h3>Department Statistics Malaysia (DOSM)</h3>
-    <h4 class="job-title">Personal MyStep Gred E41 | Majlis Perlindungan Sosial Malaysia (MySPC) | Putrajaya | Apr 2022 – Nov 2022</h4>
-    <ul>
-      <li>Spearheaded documentation for the <strong>Household Income and Expenditure Survey (HIES/BA) 2022</strong>.</li>
-      <li>Performed monthly cross-checks of income and basic facilities data against state distribution parameters.</li>
-      <li>Processed household income data requests with precision.</li>
-      <li>Compiled and updated <strong>social and economic indicators</strong> by subject and state.</li>
-      <li>Organized variables and designed layout records for <strong>StatsDW Development Phase II</strong>.</li>
-      <li>Produced <strong>statistical tabulations and infographics</strong> for HIES dissemination.</li>
-      <li>Contributed to publicity materials for HIES 2022 outreach.</li>
-      <li>Coordinated technical meetings for HIES 2022 drivers.</li>
-      <li>Cleansed raw data from multiple ministries and agencies to ensure <strong>data accuracy and reliability</strong>.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <h3>One Diversity Sdn. Bhd</h3>
-    <h4 class="job-title">Technician | Research & Development Department | Cyberjaya | Aug 2020 – Dec 2020</h4>
-    <ul>
-      <li>Assisted in manufacturing infrared thermometers for mosques.</li>
-      <li>Assembled small-scale electronics onto <strong>PCB components</strong>.</li>
-      <li>Calibrated thermometers using <strong>Arduino</strong> for precise temperature readings.</li>
-      <li>Calibrated lab equipment (e.g., fume hoods) to maintain accuracy.</li>
-      <li>Participated in R&D brainstorming and ideation sessions.</li>
-      <li>Gained hands-on experience bridging theory and practice in hardware development.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <h3>Zurich Insurance & Takaful</h3>
-    <h4 class="job-title">Operated User Acceptance Testing (UAT) on Takaful Products | Internship, Pricing Department | KL Eco City | Feb 2020 – Aug 2020</h4>
-    <ul>
-      <li>Gained exposure to conventional insurance and <strong>takaful product structures</strong>.</li>
-      <li>Conducted <strong>User Acceptance Testing (UAT)</strong> via simulations to assess long-term product viability.</li>
-      <li>Identified and corrected <strong>rounding errors in pricing calculations</strong> to improve model accuracy.</li>
-      <li>Assisted in testing mobile apps for <strong>AppStore and Play Store</strong> release.</li>
-      <li>Simulated profitability scenarios using <strong>probability-based financial models</strong>.</li>
-      <li>Learned Zurich’s <strong>premium determination methodology</strong> and pricing logic.</li>
-    </ul>
-  </div>
-</section>
-    
-    <section id="highlights" data-aos="fade-up">
-      <h2 style="text-align:center;"><i class="fas fa-project-diagram"></i> Highlights</h2>
-      <div class="project-grid">
-        <div class="project-card recognition-card">
-          <a href="https://www.linkedin.com/in/danialfahim/details/projects/" target="_blank" rel="noopener noreferrer">
-            <div class="recognition-content">
-              <i class="fab fa-linkedin fa-2x" style="color:#0077b5;"></i>
-              <h3>Projects</h3>
-              <span class="recognition-btn" data-tooltip="View on LinkedIn"><i class="fas fa-arrow-right"></i></span>
-            </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#experience">
+            <i class="fa-solid fa-briefcase"></i> View experience
+          </a>
+          <a class="btn btn-ghost" href="DANIAL FAHIM BIN ABDULLAH FAKRI RESUME 2026.pdf" download>
+            <i class="fa-solid fa-file-arrow-down"></i> Download resume
           </a>
         </div>
-        <div class="project-card recognition-card">
-          <a href="https://www.linkedin.com/in/danialfahim/details/certifications/" target="_blank" rel="noopener noreferrer">
-            <div class="recognition-content">
-              <i class="fab fa-linkedin fa-2x" style="color:#0077b5;"></i>
-              <h3>Certifications</h3>
-              <span class="recognition-btn" data-tooltip="View on LinkedIn"><i class="fas fa-arrow-right"></i></span>
-            </div>
-          </a>
-        </div>
-        <div class="project-card recognition-card">
-          <a href="https://www.linkedin.com/in/nurhidayahmerican/details/recommendations/?detailScreenTabIndex=0" target="_blank" rel="noopener noreferrer">
-            <div class="recognition-content">
-              <i class="fab fa-linkedin fa-2x" style="color:#0077b5;"></i>
-              <h3>Recommendations</h3>
-              <span class="recognition-btn" data-tooltip="View on LinkedIn"><i class="fas fa-arrow-right"></i></span>
-            </div>
-          </a>
+
+        <ul class="hero-meta" aria-label="Contact">
+          <li><a href="mailto:dfahim7@gmail.com"><i class="fa-solid fa-envelope"></i> dfahim7@gmail.com</a></li>
+          <li><a href="tel:+60183445083"><i class="fa-solid fa-phone"></i> +60 18-344 5083</a></li>
+          <li><i class="fa-solid fa-location-dot"></i> Sepang, Selangor</li>
+        </ul>
+
+        <ul class="social-row" aria-label="Social profiles">
+          <li><a href="https://github.com/dfbaf" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/danialfahim/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a></li>
+          <li><a href="https://www.kaggle.com/dfbaf77" target="_blank" rel="noopener"><i class="fa-brands fa-kaggle"></i> Kaggle</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" aria-label="Career highlights">
+      <div class="container stats-grid">
+        <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-label">Years across data roles</span></div>
+        <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label">Organizations &amp; sectors</span></div>
+        <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">Cloud platforms (GCP, Azure, AWS)</span></div>
+        <div class="stat"><span class="stat-num" data-count="10">0</span><span class="stat-label">Core tools &amp; languages</span></div>
+      </div>
+    </section>
+
+    <!-- ============ SUMMARY ============ -->
+    <section id="summary" class="section" aria-labelledby="summary-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">01 — About</span>
+          <h2 id="summary-title">Summary</h2>
+          <p class="section-lead">
+            Dynamic data professional with a solid foundation in actuarial science and mathematics,
+            and hands-on experience across government, insurance, retail, and media sectors.
+          </p>
+        </header>
+
+        <div class="summary-grid">
+          <article class="card card-glow reveal">
+            <i class="fa-solid fa-bolt card-icon"></i>
+            <h3>Automation &amp; efficiency</h3>
+            <p>Designing and deploying automation with Python, SQL, Power Automate, and Excel VBA to streamline workflows, optimize reporting, and deliver actionable insights.</p>
+          </article>
+          <article class="card card-glow reveal">
+            <i class="fa-solid fa-database card-icon"></i>
+            <h3>Data pipelines &amp; ETL</h3>
+            <p>Proven track record leading ETL processes and process improvements for large-scale datasets, with a focus on data quality, validation, and scalability.</p>
+          </article>
+          <article class="card card-glow reveal">
+            <i class="fa-solid fa-chart-line card-icon"></i>
+            <h3>Analytics &amp; insights</h3>
+            <p>Audience analytics and reporting with Power BI, Tableau, and Python — collaborating cross-functionally to drive accuracy and efficiency.</p>
+          </article>
+          <article class="card card-glow reveal">
+            <i class="fa-solid fa-brain card-icon"></i>
+            <h3>Continuous learning</h3>
+            <p>Actively building advanced skills in machine learning and data science to solve complex business challenges and unlock deeper insights.</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">02 — Toolkit</span>
+          <h2 id="skills-title">Skills</h2>
+          <p class="section-lead">The stack I use to automate, process, and visualize data.</p>
+        </header>
+
+        <div class="skills-bento">
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-code"></i> Programming</h3>
+            <ul class="tag-list">
+              <li>Python</li><li>SQL</li><li>C++</li><li>Azure ML</li><li>MySQL</li>
+            </ul>
+          </article>
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-robot"></i> Automation</h3>
+            <ul class="tag-list">
+              <li>Selenium</li><li>Power Automate</li><li>UiPath</li>
+            </ul>
+          </article>
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-chart-pie"></i> Visualization</h3>
+            <ul class="tag-list">
+              <li>Power BI</li><li>Tableau</li><li>Seaborn</li>
+            </ul>
+          </article>
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-file-excel"></i> Excel</h3>
+            <ul class="tag-list">
+              <li>VBA</li><li>Pivot Tables</li><li>Power Query</li>
+            </ul>
+          </article>
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-cloud"></i> Cloud</h3>
+            <ul class="tag-list">
+              <li>Google Cloud Platform</li><li>Microsoft Azure</li><li>AWS</li>
+            </ul>
+          </article>
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-flask"></i> Analysis Tools</h3>
+            <ul class="tag-list">
+              <li>SAS-Eminer</li><li>EViews 12</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">03 — Career</span>
+          <h2 id="exp-title">Professional Experience</h2>
+          <p class="section-lead">Six roles across automation, analytics, and data processing.</p>
+        </header>
+
+        <ol class="timeline">
+          <!-- AIA -->
+          <li class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <article class="job-card">
+              <header class="job-head">
+                <div>
+                  <h3>AIA Shared Services</h3>
+                  <p class="job-role">Data Automation Specialist · AU &amp; NZ Team</p>
+                </div>
+                <div class="job-meta">
+                  <span class="chip chip-live"><span class="dot"></span> Current</span>
+                  <span class="job-date">Dec 2025 – Present</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Cyberjaya / Putrajaya</span>
+                </div>
+              </header>
+              <ul class="job-points">
+                <li>Designed and deployed <strong>Power Automate RPA workflows</strong> to eliminate manual tasks and integrate seamlessly with <strong>Power Query</strong> outputs, significantly improving process efficiency.</li>
+                <li>Automated reporting across multiple frequencies (daily, monthly) using <strong>Power BI</strong>, enabling timely, accurate insights while reducing reliance on manual refreshes or static exports.</li>
+                <li>Leading the <strong>migration of Excel VBA-based solutions to Microsoft Power Platform</strong>, targeting completion by <strong>end of Q1 2026</strong> to enhance scalability, security, and maintainability.</li>
+                <li>Partnered with operations teams to analyze business processes, identify automation opportunities, and implement end-to-end solutions that reduced turnaround time and operational risk.</li>
+                <li>Redesigned legacy and BAU processes within the <strong>Microsoft ecosystem</strong> (Power Automate, Power BI, SharePoint, Excel) to ensure consistency, auditability, and long-term sustainability.</li>
+                <li>Utilized <strong>Power Query and SQL</strong> for advanced data retrieval, cleansing, and transformation to support both automated reporting and ad-hoc analytics.</li>
+                <li>Championing continuous improvement: all automation solutions are documented, version-controlled, and structured for ongoing refinement — laying the foundation for <strong>CI/CD-like practices</strong> within the Power Platform environment.</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- GfK -->
+          <li class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <article class="job-card">
+              <header class="job-head">
+                <div>
+                  <h3>GfK — An NIQ Company</h3>
+                  <p class="job-role">Data Analyst · AU &amp; NZ Media Measurement</p>
+                </div>
+                <div class="job-meta">
+                  <span class="job-date">Feb 2025 – Nov 2025</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Bandar Sunway</span>
+                </div>
+              </header>
+              <ul class="job-points">
+                <li>Led audience analysis across AM/FM, DAB+, and digital platforms for Australia and New Zealand.</li>
+                <li>Analyzed multi-source data (e-diaries, phone/online surveys, wearable PPM tracking) to uncover listener trends and ensure representative samples.</li>
+                <li>Integrated self-reported and passive data for improved accuracy and reliability of insights.</li>
+                <li>Delivered key metrics (reach, TSL, ratings) via <strong>Python, Power BI, Excel, and VBA</strong> dashboards for stakeholders.</li>
+                <li>Segmented audiences by region, age, ethnicity, and lifestyle to support strategic targeting.</li>
+                <li>Managed online sampling activation, quotas, and monitoring for balanced respondent panels.</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- NIQ -->
+          <li class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <article class="job-card">
+              <header class="job-head">
+                <div>
+                  <h3>NielsenIQ</h3>
+                  <p class="job-role">Data Processing Specialist · Global Retailer Front End (GRFE)</p>
+                </div>
+                <div class="job-meta">
+                  <span class="job-date">Nov 2022 – Jan 2025</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Bandar Sunway</span>
+                </div>
+              </header>
+              <ul class="job-points">
+                <li>Led <strong>ETL processes</strong> for large, diverse datasets from multiple retailers — transactions, barcodes, and pricing — using big data technologies (GRFE).</li>
+                <li>Built and optimized ETL pipelines to aggregate items and compute metrics like quantities and total prices.</li>
+                <li>Developed workflows for data transfer to validation teams, enabling trend analysis and anomaly detection.</li>
+                <li>Automated data processing tasks with custom scripts, improving efficiency and accuracy.</li>
+                <li>Acted as technical liaison for commercial inquiries, collaborating with Client Liaison and Commercial teams.</li>
+                <li>Identified gaps and implemented improvements in data validation and processing, enhancing the Consumer Information Platform (CIP).</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- DOSM -->
+          <li class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <article class="job-card">
+              <header class="job-head">
+                <div>
+                  <h3>Department of Statistics Malaysia (DOSM)</h3>
+                  <p class="job-role">Personal MyStep Gred E41 · MySPC</p>
+                </div>
+                <div class="job-meta">
+                  <span class="job-date">Apr 2022 – Nov 2022</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Putrajaya</span>
+                </div>
+              </header>
+              <ul class="job-points">
+                <li>Prepared documentation for the Income, Household Expenditure, and Basic Facilities Survey (HIES/BA) implementation.</li>
+                <li>Conducted monthly income and facilities data checks against state distribution parameters.</li>
+                <li>Compiled and updated social and economic indicators by subject and state.</li>
+                <li>Organized variables and designed layout records for StatsDW Development Phase II.</li>
+                <li>Produced statistical tabulations and HIES infographics for reporting and publicity.</li>
+                <li>Cleansed raw data from ministries and agencies to ensure accuracy and reliability.</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- One Diversity -->
+          <li class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <article class="job-card">
+              <header class="job-head">
+                <div>
+                  <h3>One Diversity Sdn. Bhd</h3>
+                  <p class="job-role">Technician · Research &amp; Development</p>
+                </div>
+                <div class="job-meta">
+                  <span class="job-date">Aug 2020 – Dec 2020</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Cyberjaya</span>
+                </div>
+              </header>
+              <ul class="job-points">
+                <li>Supported manufacturing of specialized infrared thermometers for mosques across the state.</li>
+                <li>Installed small-scale electronics on PCBs and calibrated thermometers using Arduino tools.</li>
+                <li>Performed calibration of laboratory equipment (e.g., fume hoods) to maintain accuracy.</li>
+                <li>Contributed to R&amp;D brainstorming sessions, providing insights for innovation.</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Zurich -->
+          <li class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <article class="job-card">
+              <header class="job-head">
+                <div>
+                  <h3>Zurich Insurance &amp; Takaful</h3>
+                  <p class="job-role">Internship · Pricing Department (UAT on Takaful products)</p>
+                </div>
+                <div class="job-meta">
+                  <span class="job-date">Feb 2020 – Aug 2020</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> KL Eco City</span>
+                </div>
+              </header>
+              <ul class="job-points">
+                <li>Operated User Acceptance Testing (UAT) on takaful products, creating simulations to validate long-term viability.</li>
+                <li>Identified and corrected rounding errors in pricing calculations, improving accuracy in financial models.</li>
+                <li>Assisted in mobile app evaluation for App Store and Play Store releases.</li>
+                <li>Performed profitability simulations on existing products using diverse assumptions.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="section section-alt" aria-labelledby="edu-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">04 — Education</span>
+          <h2 id="edu-title">Education</h2>
+        </header>
+
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <span class="edu-year">2021 – 2022</span>
+            <h3>Master of Science in Applied Mathematics</h3>
+            <p>Universiti Teknologi MARA (UiTM) Shah Alam</p>
+          </article>
+          <article class="edu-card reveal">
+            <span class="edu-year">2018 – 2020</span>
+            <h3>Bachelor of Science (Hons.) Actuarial Science</h3>
+            <p>Universiti Teknologi MARA (UiTM) Shah Alam</p>
+          </article>
+          <article class="edu-card reveal">
+            <span class="edu-year">2016 – 2018</span>
+            <h3>Diploma in Actuarial Science</h3>
+            <p>Universiti Teknologi MARA (UiTM) Tapah</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HIGHLIGHTS ============ -->
+    <section id="highlights" class="section" aria-labelledby="hl-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">05 — Proof</span>
+          <h2 id="hl-title">Highlights</h2>
+          <p class="section-lead">Projects, certifications, and recommendations — full list on LinkedIn.</p>
+        </header>
+
+        <div class="hl-grid">
+          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/projects/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin-in hl-icon"></i>
+            <h3>Projects</h3>
+            <p>Selected data &amp; automation projects.</p>
+            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/certifications/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin-in hl-icon"></i>
+            <h3>Certifications</h3>
+            <p>Courses and professional credentials.</p>
+            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/recommendations/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin-in hl-icon"></i>
+            <h3>Recommendations</h3>
+            <p>What colleagues say about my work.</p>
+            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-  <div class="footer-container">
-    <a href="DANIAL FAHIM BIN ABDULLAH FAKRI RESUME 2026.pdf" class="btn footer-btn" download>
-      <i class="fas fa-file-download"></i> Download Resume (PDF)
-    </a>
-    <p class="footer-meta">
-      &copy; 2025 Danial Fahim &mdash; <span class="footer-host">Hosted on <i class="fab fa-github"></i> GitHub Pages</span>
-    </p>
-  </div>
-</footer>
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">D</span>
+        <div>
+          <p class="footer-name">Danial Fahim Abdullah Fakri</p>
+          <p class="footer-tag">Data Automation · Analytics · Continuous improvement</p>
+        </div>
+      </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 800,
-    once: true
-  });
-</script>
+      <a class="btn btn-primary" href="DANIAL FAHIM BIN ABDULLAH FAKRI RESUME 2026.pdf" download>
+        <i class="fa-solid fa-file-arrow-down"></i> Download Resume (PDF)
+      </a>
+
+      <p class="footer-meta">
+        &copy; <span id="year"></span> Danial Fahim · Hosted on <i class="fa-brands fa-github"></i> GitHub Pages
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Theme toggle ---------- */
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      const initial = saved || (prefersLight ? 'light' : 'dark');
+      root.setAttribute('data-theme', initial);
+      syncIcon(initial);
+
+      toggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        syncIcon(next);
+      });
+
+      function syncIcon(theme) {
+        toggle.innerHTML = theme === 'dark'
+          ? '<i class="fa-solid fa-sun"></i>'
+          : '<i class="fa-solid fa-moon"></i>';
+      }
+    })();
+
+    /* ---------- Mobile nav ---------- */
+    (function () {
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('nav-menu');
+      toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      menu.querySelectorAll('a').forEach(a =>
+        a.addEventListener('click', () => {
+          menu.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        })
+      );
+    })();
+
+    /* ---------- Scroll reveal (IntersectionObserver) ---------- */
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(el => io.observe(el));
+    })();
+
+    /* ---------- Scroll-spy nav ---------- */
+    (function () {
+      const links = [...document.querySelectorAll('[data-nav]')];
+      const sections = links
+        .map(l => document.querySelector(l.getAttribute('href')))
+        .filter(Boolean);
+
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+      sections.forEach(s => spy.observe(s));
+    })();
+
+    /* ---------- Stat counters ---------- */
+    (function () {
+      const nums = document.querySelectorAll('[data-count]');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          const target = +el.dataset.count;
+          const dur = 1200;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / dur, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.6 });
+      nums.forEach(n => io.observe(n));
+    })();
+
+    /* ---------- Year ---------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
