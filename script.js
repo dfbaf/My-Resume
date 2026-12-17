@@ -230,7 +230,6 @@
   hero.addEventListener('pointerleave', onLeave, { passive: true });
 })();
 
-
 /* ---------- Copy email ---------- */
 (function () {
   const btn = document.getElementById('copyEmail');
