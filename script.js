@@ -229,3 +229,25 @@
   hero.addEventListener('pointermove', onMove, { passive: true });
   hero.addEventListener('pointerleave', onLeave, { passive: true });
 })();
+
+
+/* ---------- Copy email ---------- */
+(function () {
+  const btn = document.getElementById('copyEmail');
+  if (!btn) return;
+  const label = btn.querySelector('span');
+  btn.addEventListener('click', async () => {
+    const email = btn.dataset.email || 'dfahim7@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      label.textContent = 'Copied!';
+      btn.classList.add('is-copied');
+    } catch {
+      label.textContent = email;
+    }
+    setTimeout(() => {
+      label.textContent = 'Copy email';
+      btn.classList.remove('is-copied');
+    }, 1800);
+  });
+})();
