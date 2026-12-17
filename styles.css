@@ -118,6 +118,17 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================================
+   Simple Icons font defaults
+   ========================================================= */
+.si {
+  font-size: 1.05em;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: -0.12em;
+  transition: transform var(--t-fast), color var(--t-fast);
+}
+
+/* =========================================================
    Header / Nav
    ========================================================= */
 .site-header {
@@ -269,13 +280,89 @@ h1, h2, h3, h4 {
   pointer-events: none;
 }
 
+/* Floating tool logos */
+.float-tools {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 82%, transparent 100%);
+}
+
+.float-tool {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px) saturate(1.3);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06);
+  color: var(--text-muted);
+  font-size: calc(1.25rem * var(--s, 1));
+  transform: translateY(0) rotate(0deg);
+  animation: floatY 9s ease-in-out var(--d, 0s) infinite;
+  opacity: .85;
+  transition: transform 260ms cubic-bezier(.22,1,.36,1), opacity var(--t-fast);
+  will-change: transform;
+}
+
+[data-theme="light"] .float-tool {
+  background: color-mix(in srgb, #ffffff 80%, transparent);
+  box-shadow: 0 10px 30px rgba(15,23,42,.10), inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+.float-tool .si {
+  font-size: 1em;
+  color: currentColor;
+}
+
+.hero:hover .float-tool { opacity: 1; }
+
+@keyframes floatY {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%      { transform: translate3d(6px, -10px, 0) rotate(2deg); }
+  50%      { transform: translate3d(-4px, -18px, 0) rotate(-2deg); }
+  75%      { transform: translate3d(-8px, -8px, 0) rotate(1deg); }
+}
+
+/* Cursor-repel state: pause idle float while JS drives transform */
+.float-tool.is-repelling {
+  animation: none;
+  transition: transform 180ms cubic-bezier(.22,1,.36,1), opacity var(--t-fast);
+}
+
 .hero-inner {
   position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.25rem;
   max-width: 900px;
+}
+
+/* Soft protection under the text so tiles never visually fight it */
+.hero-inner::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem -2rem;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at left center,
+    color-mix(in srgb, var(--bg) 88%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 60%, transparent) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  border-radius: var(--radius-lg);
 }
 
 .eyebrow {
@@ -411,6 +498,51 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================================
+   Logo marquee
+   ========================================================= */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+  background: var(--bg-alt);
+  padding: .9rem 0;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  white-space: nowrap;
+  animation: marquee 32s linear infinite;
+  padding-left: 2.5rem;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--t-fast);
+}
+.marquee-item:hover { color: var(--text); }
+.marquee-item .si {
+  font-size: 1.25em;
+  color: var(--accent);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* =========================================================
    Sections
    ========================================================= */
 .section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
@@ -512,14 +644,34 @@ h1, h2, h3, h4 {
   gap: .45rem;
 }
 .tag-list li {
-  padding: .35rem .75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .8rem .4rem .65rem;
   border-radius: var(--radius-full);
-  background: var(--surface-2);
+  background: linear-gradient(
+    to right,
+    var(--accent-soft) 0,
+    var(--accent-soft) 2px,
+    var(--surface-2) 2px
+  );
   border: 1px solid var(--border);
   font-size: .82rem;
   font-weight: 500;
   color: var(--text-muted);
   transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+}
+.tag-list li .si,
+.tag-list li i {
+  font-size: 1.05em;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tag-list li:hover .si,
+.tag-list li:hover i {
+  transform: scale(1.15) rotate(-4deg);
 }
 .skill-tile:hover .tag-list li {
   color: var(--text);
@@ -767,6 +919,8 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .float-tool { animation: none; }
+  .marquee-track { animation: none; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 
@@ -814,4 +968,54 @@ h1, h2, h3, h4 {
   .timeline-dot { left: -1.25rem; width: 12px; height: 12px; }
   .timeline::before { left: 5px; }
   .card, .skill-tile, .job-card, .edu-card, .hl-card { padding: 1.15rem; }
+}
+
+/* =========================================================
+   Inline brand SVGs
+   ========================================================= */
+.brand-svg {
+  width: 1.05em;
+  height: 1.05em;
+  display: inline-block;
+  vertical-align: -0.12em;
+  fill: currentColor;
+  transition: transform var(--t-fast), color var(--t-fast);
+}
+.tag-list li:hover .brand-svg { transform: scale(1.15) rotate(-4deg); }
+.float-tool .brand-svg { width: 1em; height: 1em; }
+.marquee-item .brand-svg { width: 1.25em; height: 1.25em; color: var(--accent); }
+
+/* =========================================================
+   CDN icon images (theSVG)
+   ========================================================= */
+.float-tool img {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+.marquee-item img {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  object-fit: contain;
+}
+
+.tag-list li img {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-right: 5px;
+  object-fit: contain;
+}
+
+/* =========================================================
+   Hide floating tiles when the hero text needs full width
+   ========================================================= */
+@media (max-width: 1100px) {
+  .float-tools { display: none; }
 }
