@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Danial Fahim Abdullah Fakri — Process Automation & Continuous Improvement Specialist. Diagnosing cross-team workflow friction, quantifying business impact, and delivering automation that reduces time, manual effort, and operational risk." />
-  <meta name="author" content="Danial Fahim Abdullah Fakri" />
+  <meta name="description" content="Danial Fahim Bin Abdullah Fakri — Process Automation & Continuous Improvement Specialist. I diagnose cross-team workflow friction, quantify the business impact, and deliver automation that cuts time, manual effort, and operational risk." />
+  <meta name="author" content="Danial Fahim Bin Abdullah Fakri" />
   <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)" />
   <title>Danial Fahim — Process Automation &amp; Continuous Improvement</title>
+
+  <!-- Apply saved theme before first paint (no flash) -->
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -28,6 +37,26 @@
 
   <link rel="canonical" href="https://dfbaf.github.io/My-Resume/" />
 
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Danial Fahim Bin Abdullah Fakri",
+    "jobTitle": "Data Automation Specialist",
+    "url": "https://dfbaf.github.io/My-Resume/",
+    "email": "mailto:dfahim7@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Sepang", "addressRegion": "Selangor", "addressCountry": "MY" },
+    "alumniOf": "Universiti Teknologi MARA",
+    "knowsAbout": ["Process automation", "Power Platform", "Power BI", "Python", "SQL", "Continuous improvement"],
+    "sameAs": [
+      "https://github.com/dfbaf",
+      "https://www.linkedin.com/in/danialfahim/",
+      "https://www.kaggle.com/dfbaf77"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -43,13 +72,14 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="site-header" id="top">
     <nav class="nav" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="Danial Fahim — home">
+      <a class="brand" href="#top" aria-label="Danial Fahim — back to top">
         <span class="brand-mark">DF</span>
-        <span class="brand-text">Danial Fahim Bin Abdullah Fakri</span>
+        <span class="brand-text">Danial Fahim</span>
       </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
@@ -57,14 +87,22 @@
       </button>
 
       <ul class="nav-menu" id="nav-menu">
-        <li><a href="#summary" data-nav>Summary</a></li>
-        <li><a href="#skills" data-nav>Skills</a></li>
+        <li><a href="#summary" data-nav>Approach</a></li>
+        <li><a href="#work" data-nav>Selected work</a></li>
         <li><a href="#experience" data-nav>Experience</a></li>
+        <li><a href="#skills" data-nav>Skills</a></li>
         <li><a href="#education" data-nav>Education</a></li>
-        <li><a href="#highlights" data-nav>Highlights</a></li>
+        <li><a href="#contact" data-nav>Contact</a></li>
+        <li class="nav-search">
+          <button class="kbd-btn" id="openPalette" type="button" aria-label="Open quick actions" aria-haspopup="dialog">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <span>Search</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+        </li>
         <li>
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
-            <i class="fa-solid fa-moon"></i>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
           </button>
         </li>
       </ul>
@@ -75,339 +113,294 @@
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
+      <canvas id="fx" aria-hidden="true"></canvas>
 
-      <!-- Floating tool logos — scattered in left/right bands (never behind text) -->
+      <!-- Floating tool logos (decorative; hidden on small screens) -->
       <div class="float-tools" aria-hidden="true">
-        <!-- LEFT BAND -->
-        <span class="float-tool" style="--x:2%;  --y:8%;  --d:0s;   --s:1.05;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-365-copilot/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:13%; --y:16%; --d:0.8s; --s:0.9;">
-          <img src="image/PowerApps_scalable.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:4%;  --y:29%; --d:1.6s; --s:0.95;">
-          <img src="image/Dataverse_scalable.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:16%; --y:39%; --d:2.4s; --s:0.85;">
-          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-power-automate.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:6%;  --y:51%; --d:3.0s; --s:0.8;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-sharepoint/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:18%; --y:60%; --d:0.4s; --s:1.0;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/python/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:9%;  --y:70%; --d:1.1s; --s:0.9;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/apache-spark/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:19%; --y:80%; --d:1.9s; --s:0.85;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/pandas/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:3%;  --y:89%; --d:2.7s; --s:0.8;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/numpy/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:11%; --y:46%; --d:0.6s; --s:0.8;">
-          <img src="https://raw.githubusercontent.com/scikit-learn/scikit-learn/refs/heads/main/doc/logos/scikit-learn-logo-without-subtitle.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:15%; --y:24%; --d:1.4s; --s:0.85;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/polars/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:7%;  --y:38%; --d:2.2s; --s:0.8;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/gcp-cloud-sql/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:12%; --y:64%; --d:3.1s; --s:0.8;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cplusplus/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:5%;  --y:76%; --d:0.2s; --s:0.9;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/selenium/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:17%; --y:52%; --d:1.0s; --s:0.9;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/uipath/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
+        <span class="float-tool" style="--x:3%;  --y:12%; --d:0s;   --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-365-copilot/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:14%; --y:28%; --d:0.8s; --s:1;"><img src="image/PowerApps_scalable.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:5%;  --y:44%; --d:1.6s; --s:1;"><img src="image/Dataverse_scalable.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:16%; --y:58%; --d:2.4s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-power-automate.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:4%;  --y:72%; --d:3.0s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-sharepoint/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:15%; --y:84%; --d:0.4s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/python/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
 
-        <!-- RIGHT BAND -->
-        <span class="float-tool" style="--x:82%; --y:10%; --d:1.8s; --s:1.0;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-power-bi/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:93%; --y:18%; --d:2.6s; --s:0.9;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tableau/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:80%; --y:27%; --d:0.5s; --s:0.85;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/seaborn/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:95%; --y:36%; --d:1.3s; --s:0.8;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/matplotlib/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:85%; --y:45%; --d:2.1s; --s:0.85;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/plotly/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:78%; --y:54%; --d:2.9s; --s:0.9;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-word/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:91%; --y:62%; --d:0.7s; --s:0.95;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:83%; --y:71%; --d:1.5s; --s:0.85;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-powerpoint/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:94%; --y:79%; --d:2.3s; --s:0.8;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/acode/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:88%; --y:88%; --d:0.1s; --s:0.8;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-office/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:80%; --y:34%; --d:1.7s; --s:0.9;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-cloud/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:96%; --y:52%; --d:2.5s; --s:0.95;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/azure-azure-a/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:86%; --y:92%; --d:0.9s; --s:0.9;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/amazon-web-services/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:77%; --y:20%; --d:2.0s; --s:0.8;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-365-copilot/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
-        <span class="float-tool" style="--x:92%; --y:72%; --d:1.2s; --s:0.85;">
-          <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
-        </span>
+        <span class="float-tool" style="--x:84%; --y:10%; --d:1.8s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-power-bi/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:94%; --y:26%; --d:2.6s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tableau/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:82%; --y:42%; --d:0.5s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:93%; --y:56%; --d:1.3s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/pandas/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:85%; --y:70%; --d:2.1s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/azure-azure-a/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
+        <span class="float-tool" style="--x:95%; --y:84%; --d:2.9s; --s:1;"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/uipath/default.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /></span>
       </div>
 
       <div class="container hero-inner">
-        <p class="eyebrow"><span class="dot"></span> Process Automation · Business Improvement · Digital Transformation</p>
+        <p class="eyebrow"><span class="dot"></span> Open to conversations · Process automation &amp; improvement</p>
         <h1 id="hero-title" class="hero-title">
           I find the friction between teams —
           <span class="grad">then remove it.</span>
         </h1>
         <p class="hero-sub">
-          I'm <strong>Danial Fahim Abdullah Fakri</strong> — a process automation &amp; continuous improvement
-          specialist with a foundation in actuarial science and applied mathematics. I partner with
-          cross-functional teams to diagnose workflow inefficiency, quantify the business impact,
-          and deliver the fix. Automation is the delivery mechanism, not the goal.
+          I'm <strong>Danial Fahim Bin Abdullah Fakri</strong>, a process automation &amp; continuous
+          improvement specialist with an actuarial and applied-mathematics foundation. I diagnose
+          workflow inefficiency, quantify the impact, and build the fix. Automation is the delivery
+          mechanism, not the goal.
         </p>
 
         <p class="hero-now">
           <span class="hero-now-label">Currently</span>
-          Partnering with cross-functional teams at AIA Shared Services to remove manual friction — measured in time saved, headcount avoided, and turnaround cut.
+          Data Automation Specialist at AIA Shared Services (AU &amp; NZ), moving legacy VBA workflows onto the Power Platform.
         </p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#experience">
-            <i class="fa-solid fa-briefcase"></i> View experience
+          <a class="btn btn-primary" href="#work">
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> See selected work
           </a>
-          <a class="btn btn-ghost" href="DANIAL FAHIM BIN ABDULLAH FAKRI RESUME 2026.pdf" download>
-            <i class="fa-solid fa-file-arrow-down"></i> Download resume
+          <a class="btn btn-ghost" href="Danial-Fahim-Resume-2026.pdf" download>
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume
           </a>
           <button class="btn btn-ghost" id="copyEmail" type="button" data-email="dfahim7@gmail.com">
-            <i class="fa-regular fa-copy"></i> <span>Copy email</span>
+            <i class="fa-regular fa-copy" aria-hidden="true"></i> <span>Copy email</span>
           </button>
         </div>
 
-        <ul class="hero-meta" aria-label="Contact">
-          <li><a href="mailto:dfahim7@gmail.com"><i class="fa-solid fa-envelope"></i> dfahim7@gmail.com</a></li>
-          <li><a href="tel:+60183445083"><i class="fa-solid fa-phone"></i> +60 18-344 5083</a></li>
-          <li><i class="fa-solid fa-location-dot"></i> Sepang, Selangor</li>
-        </ul>
-
-        <ul class="social-row" aria-label="Social profiles">
-          <li><a href="https://github.com/dfbaf" target="_blank" rel="me noopener"><i class="fa-brands fa-github"></i> GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/danialfahim/" target="_blank" rel="me noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a></li>
-          <li><a href="https://www.kaggle.com/dfbaf77" target="_blank" rel="me noopener"><i class="fa-brands fa-kaggle"></i> Kaggle</a></li>
+        <ul class="hero-links" aria-label="Contact and profiles">
+          <li><a href="mailto:dfahim7@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> dfahim7@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/danialfahim/" target="_blank" rel="me noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a></li>
+          <li><a href="https://github.com/dfbaf" target="_blank" rel="me noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://www.kaggle.com/dfbaf77" target="_blank" rel="me noopener"><i class="fa-brands fa-kaggle" aria-hidden="true"></i> Kaggle</a></li>
+          <li class="muted"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Sepang, Selangor</li>
         </ul>
       </div>
     </section>
 
     <!-- ============ BUSINESS IMPACT STRIP ============ -->
-    <section class="stats" aria-label="Business impact">
+    <section class="stats" aria-label="Business impact at a glance">
       <div class="container stats-grid">
-        <div class="stat"><span class="stat-num" data-count="60">60</span><span class="stat-label">% manual task time reduced on automated workflows</span></div>
-        <div class="stat"><span class="stat-num" data-count="10">10</span><span class="stat-label">+ cross-department processes analyzed &amp; redesigned</span></div>
-        <div class="stat"><span class="stat-num" data-count="5">5</span><span class="stat-label">+ stakeholder teams served across AU &amp; NZ</span></div>
-        <div class="stat"><span class="stat-num" data-count="30">30</span><span class="stat-label">+ tools &amp; languages across 7 categories</span></div>
+        <div class="stat">
+          <span class="stat-num">~<span data-count="60">60</span>%</span>
+          <span class="stat-label">estimated manual task time removed on one automated workflow</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">~<span data-count="10">10</span></span>
+          <span class="stat-label">core processes in the VBA → Power Platform migration</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><span data-count="5">5</span>+</span>
+          <span class="stat-label">stakeholder teams served across AU &amp; NZ</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><span data-count="30">30</span>+</span>
+          <span class="stat-label">tools and languages across 7 categories</span>
+        </div>
       </div>
     </section>
 
-    <!-- ============ TOOL MARQUEE ============ -->
-    <section class="marquee" aria-label="Tools and platforms">
-      <div class="marquee-track">
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/python/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Python</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-power-bi/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Power BI</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-power-automate.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Power Automate</span>
-        <span class="marquee-item"><img src="image/PowerApps_scalable.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Power Apps</span>
-        <span class="marquee-item"><img src="image/Dataverse_scalable.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Dataverse</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-sharepoint/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> SharePoint</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-365-copilot/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Copilot Studio</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/apache-spark/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> PySpark</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/pandas/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Pandas</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/numpy/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> NumPy</span>
-        <span class="marquee-item"><img src="https://raw.githubusercontent.com/scikit-learn/scikit-learn/refs/heads/main/doc/logos/scikit-learn-logo-without-subtitle.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Scikit-learn</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/polars/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Polars</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/uipath/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> UiPath</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/selenium/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Selenium</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tableau/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Tableau</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/seaborn/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Seaborn</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/matplotlib/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Matplotlib</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/plotly/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Plotly</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Excel</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-word/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Word</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-powerpoint/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> PowerPoint</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-cloud/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> GCP</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/azure-azure-a/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Azure</span>
-        <span class="marquee-item"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/amazon-web-services/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> AWS</span>
-
-        <!-- duplicate for seamless loop -->
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/python/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Python</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-power-bi/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Power BI</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-power-automate.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Power Automate</span>
-        <span class="marquee-item" aria-hidden="true"><img src="image/PowerApps_scalable.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Power Apps</span>
-        <span class="marquee-item" aria-hidden="true"><img src="image/Dataverse_scalable.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Dataverse</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-sharepoint/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> SharePoint</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-365-copilot/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Copilot Studio</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/apache-spark/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> PySpark</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/pandas/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Pandas</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/numpy/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> NumPy</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://raw.githubusercontent.com/scikit-learn/scikit-learn/refs/heads/main/doc/logos/scikit-learn-logo-without-subtitle.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Scikit-learn</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/polars/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Polars</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/uipath/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> UiPath</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/selenium/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Selenium</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tableau/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Tableau</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/seaborn/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Seaborn</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/matplotlib/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Matplotlib</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/plotly/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Plotly</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Excel</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-word/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Word</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-powerpoint/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> PowerPoint</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-cloud/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> GCP</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/azure-azure-a/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> Azure</span>
-        <span class="marquee-item" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/amazon-web-services/default.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /> AWS</span>
-      </div>
-    </section>
-
-    <!-- ============ SUMMARY ============ -->
+    <!-- ============ APPROACH ============ -->
     <section id="summary" class="section" aria-labelledby="summary-title">
       <div class="container">
         <header class="section-head reveal">
-          <span class="section-tag">01 — About</span>
-          <h2 id="summary-title">Summary</h2>
+          <span class="section-tag">01 — Approach</span>
+          <h2 id="summary-title">How I work</h2>
           <p class="section-lead">
-            I partner with cross-functional teams to diagnose workflow friction, quantify the business
-            impact, and deliver solutions that reduce time, manual effort, and operational risk.
+            Four habits that turn a vague "this is slow" into a change people actually adopt.
           </p>
         </header>
 
         <div class="summary-grid">
-          <article class="card card-glow reveal">
-            <i class="fa-solid fa-magnifying-glass-chart card-icon"></i>
+          <article class="card reveal">
+            <i class="fa-solid fa-magnifying-glass-chart card-icon" aria-hidden="true"></i>
             <h3>Diagnose</h3>
-            <p>I map cross-department workflows, interview process owners, and find where time, headcount, or quality is leaking — before proposing anything.</p>
+            <p>I map cross-department workflows and interview process owners to find where time, headcount, or quality is leaking, before proposing anything.</p>
           </article>
-          <article class="card card-glow reveal">
-            <i class="fa-solid fa-scale-balanced card-icon"></i>
+          <article class="card reveal">
+            <i class="fa-solid fa-scale-balanced card-icon" aria-hidden="true"></i>
             <h3>Quantify</h3>
-            <p>Every recommendation comes with a business case: hours saved, headcount avoided, turnaround cut, or risk reduced — the numbers that justify change.</p>
+            <p>Every recommendation carries a business case: hours saved, turnaround cut, or risk reduced. These are the numbers that justify change.</p>
           </article>
-          <article class="card card-glow reveal">
-            <i class="fa-solid fa-screwdriver-wrench card-icon"></i>
+          <article class="card reveal">
+            <i class="fa-solid fa-screwdriver-wrench card-icon" aria-hidden="true"></i>
             <h3>Deliver</h3>
-            <p>I build the fix myself — Power Automate, Power BI, Power Query, Python, SQL, VBA, SharePoint — then validate with the teams and document for handover.</p>
+            <p>I build the fix myself with Power Automate, Power BI, Power Query, Python, SQL, VBA or SharePoint, then validate with the teams and document it for handover.</p>
           </article>
-          <article class="card card-glow reveal">
-            <i class="fa-solid fa-rocket card-icon"></i>
-            <h3>Proactive improvement</h3>
-            <p>When no team has an open request, I hunt for opportunities nobody asked for yet — improving the digital team and the wider company on my own initiative.</p>
+          <article class="card reveal">
+            <i class="fa-solid fa-rocket card-icon" aria-hidden="true"></i>
+            <h3>Stay proactive</h3>
+            <p>When no team has an open request, I look for improvements nobody has asked for yet, for the digital team and the wider company.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
+    <!-- ============ SELECTED WORK ============ -->
+    <section id="work" class="section section-alt" aria-labelledby="work-title">
       <div class="container">
         <header class="section-head reveal">
-          <span class="section-tag">02 — Toolkit</span>
-          <h2 id="skills-title">Skills</h2>
-          <p class="section-lead">The tools I use to deliver — 30+ across 7 categories. Always chosen to fit the problem, never the other way around.</p>
+          <span class="section-tag">02 — Selected work</span>
+          <h2 id="work-title">Problem → approach → scope</h2>
+          <p class="section-lead">
+            Representative pieces of work, shown as the workflow change they made. Details are kept
+            generic to respect employer confidentiality.
+          </p>
         </header>
 
-        <div class="skills-bento">
-          <article class="skill-tile reveal">
-            <h3>
-              <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/azure-power-platform/default.svg"
-                  alt="" width="18" height="18"
-                  style="vertical-align:-0.15em;margin-right:6px;">
-                  Power Platform
-            </h3>
-            <ul class="tag-list">
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-365-copilot/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Copilot Studio</li>
-              <li><img src="image/PowerApps_scalable.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power Apps</li>
-              <li><img src="image/Dataverse_scalable.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Dataverse</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-power-automate.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power Automate</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-sharepoint/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> SharePoint</li>
+        <div class="case-list">
+          <!-- Case 1 -->
+          <article class="case reveal">
+            <header class="case-head">
+              <span class="project-tag">Process improvement · AIA Shared Services</span>
+              <h3>VBA → Power Platform migration</h3>
+            </header>
+
+            <dl class="case-facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>Legacy Excel VBA workflows created manual handoffs between operations and reporting teams, and were hard to audit, secure, and scale.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Mapped each process with its owners, then replaced macros with a Power Automate workflow, Power Query transforms, and scheduled Power BI refreshes.</dd>
+              </div>
+              <div>
+                <dt>Scope &amp; impact</dt>
+                <dd>~10 core processes in scope. One automated workflow cut an estimated <strong>~60%</strong> of task time per cycle.</dd>
+              </div>
+              <!-- TODO (Danial): once the migration status is final, add a line here with the real outcome,
+                   e.g. "Migrated X of ~10 processes; Y hours/month saved". Real numbers beat estimates. -->
+            </dl>
+
+            <figure class="flow" aria-label="Workflow before and after migration">
+              <div class="flow-row flow-before">
+                <span class="flow-label">Before</span>
+                <ol class="flow-steps">
+                  <li><i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel + VBA macro</li>
+                  <li><i class="fa-solid fa-hand" aria-hidden="true"></i> Manual handoff between teams</li>
+                  <li><i class="fa-solid fa-rotate" aria-hidden="true"></i> Manual refresh &amp; send</li>
+                </ol>
+              </div>
+              <div class="flow-row flow-after">
+                <span class="flow-label">After</span>
+                <ol class="flow-steps">
+                  <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> Power Automate trigger</li>
+                  <li><i class="fa-solid fa-table" aria-hidden="true"></i> Power Query transform</li>
+                  <li><i class="fa-solid fa-clock" aria-hidden="true"></i> Scheduled Power BI refresh</li>
+                  <li><i class="fa-solid fa-users" aria-hidden="true"></i> Stakeholders, on time</li>
+                </ol>
+              </div>
+              <figcaption>Simplified, generic flow. No company data shown.</figcaption>
+            </figure>
+
+            <ul class="project-stack">
+              <li>Power Automate</li><li>Power Query</li><li>Power BI</li><li>SharePoint</li><li>VBA (legacy)</li>
             </ul>
           </article>
 
-          <article class="skill-tile reveal">
-            <h3><i class="fa-solid fa-code"></i> Programming</h3>
-            <ul class="tag-list">
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/python/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Python</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/apache-spark/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> PySpark</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/pandas/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Pandas</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/numpy/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> NumPy</li>
-              <li><img src="https://raw.githubusercontent.com/scikit-learn/scikit-learn/refs/heads/main/doc/logos/scikit-learn-logo-without-subtitle.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Scikit-learn</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/polars/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Polars</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/gcp-cloud-sql/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> SQL</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cplusplus/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> C++</li>
+          <!-- Case 2 -->
+          <article class="case reveal">
+            <header class="case-head">
+              <span class="project-tag">Analytics · GfK (NIQ)</span>
+              <h3>AU &amp; NZ audience measurement</h3>
+            </header>
+
+            <dl class="case-facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>Radio and digital audiences were measured through different sources, so stakeholders lacked one consistent view of reach and listening time.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Combined self-reported diary data with passive wearable (PPM) tracking, and segmented audiences by region, age, ethnicity, and lifestyle.</dd>
+              </div>
+              <div>
+                <dt>Scope &amp; impact</dt>
+                <dd>Reach, TSL, and ratings dashboards across AM/FM, DAB+, and digital for two markets, with faster reporting turnaround.</dd>
+              </div>
+            </dl>
+
+            <figure class="flow" aria-label="Data flow for audience measurement">
+              <div class="flow-row flow-after">
+                <span class="flow-label">Flow</span>
+                <ol class="flow-steps">
+                  <li><i class="fa-solid fa-book-open" aria-hidden="true"></i> Diaries &amp; surveys</li>
+                  <li><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> PPM wearable data</li>
+                  <li><i class="fa-solid fa-code-merge" aria-hidden="true"></i> Integrate &amp; segment</li>
+                  <li><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Reach · TSL · ratings</li>
+                </ol>
+              </div>
+              <figcaption>Simplified, generic flow. No client data shown.</figcaption>
+            </figure>
+
+            <ul class="project-stack">
+              <li>Python</li><li>Power BI</li><li>Excel</li><li>VBA</li><li>Segmentation</li>
             </ul>
           </article>
 
-          <article class="skill-tile reveal">
-            <h3><i class="fa-solid fa-robot"></i> Automation</h3>
-            <ul class="tag-list">
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/selenium/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Selenium</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/uipath/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> UiPath</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-power-automate.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power Automate</li>
-            </ul>
-          </article>
+          <!-- Case 3 -->
+          <article class="case reveal">
+            <header class="case-head">
+              <span class="project-tag">Digital transformation · AIA Shared Services</span>
+              <h3>Performance Review System at Department Level</h3>
+            </header>
 
-          <article class="skill-tile reveal">
-            <h3><i class="fa-solid fa-chart-pie"></i> Visualization</h3>
-            <ul class="tag-list">
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-power-bi/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power BI</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tableau/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Tableau</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/seaborn/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Seaborn</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/matplotlib/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Matplotlib</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/plotly/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Plotly</li>
-            </ul>
-          </article>
+            <dl class="case-facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>Performance reviews ran on paper Quality Improvement Review and Coaching Forms — printed, hand-signed, scanned and filed manually — with no central record or audit trail.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Digitised the whole lifecycle on the Microsoft Power Platform: Microsoft Forms and SharePoint capture submissions, Power Automate drives requests, approvals and acknowledgements, and SharePoint Lists act as the central database.</dd>
+              </div>
+              <div>
+                <dt>Scope &amp; impact</dt>
+                <dd>Replaced manual documentation end to end for the department, streamlined Line Manager and Processor approvals, and provided centralised record management with approval statuses and audit trails.</dd>
+              </div>
+            </dl>
 
-          <article class="skill-tile reveal">
-            <h3><i class="fa-brands fa-microsoft fa-flip-360"></i> Microsoft 365</h3>
-            <ul class="tag-list">
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-word/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> MS Word</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> MS Excel</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-powerpoint/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> MS PowerPoint</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/acode/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> VBA</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power Query</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-office/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Office Script</li>
-            </ul>
-          </article>
+            <figure class="flow" aria-label="Workflow before and after digitisation">
+              <div class="flow-row flow-before">
+                <span class="flow-label">Before</span>
+                <ol class="flow-steps">
+                  <li><i class="fa-solid fa-print" aria-hidden="true"></i> Printed review form</li>
+                  <li><i class="fa-solid fa-pen" aria-hidden="true"></i> Handwritten signatures</li>
+                  <li><i class="fa-solid fa-scanner" aria-hidden="true"></i> Scan &amp; manual filing</li>
+                </ol>
+              </div>
+              <div class="flow-row flow-after">
+                <span class="flow-label">After</span>
+                <ol class="flow-steps">
+                  <li><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Forms + SharePoint submission</li>
+                  <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> Power Automate approvals</li>
+                  <li><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Adaptive Card in Teams / Outlook</li>
+                  <li><i class="fa-solid fa-list-check" aria-hidden="true"></i> SharePoint Lists: status &amp; audit trail</li>
+                </ol>
+              </div>
+              <figcaption>Simplified, generic flow. No company data shown.</figcaption>
+            </figure>
 
-          <article class="skill-tile reveal">
-            <h3><i class="fa-solid fa-cloud"></i> Cloud</h3>
-            <ul class="tag-list">
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-cloud/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> GCP</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/azure-azure-a/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Azure</li>
-              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/amazon-web-services/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> AWS</li>
+            <ul class="project-stack">
+              <li>Power Automate</li><li>Power Platform</li><li>SharePoint</li><li>SharePoint Lists</li><li>Microsoft Forms</li><li>Adaptive Cards</li><li>Microsoft Teams</li>
             </ul>
           </article>
+        </div>
 
-          <article class="skill-tile reveal">
-            <h3><i class="fa-solid fa-flask"></i> Analysis Tools</h3>
-            <ul class="tag-list">
-              <li><i class="fa-solid fa-chart-column"></i> SAS-Eminer</li>
-              <li><i class="fa-solid fa-chart-line"></i> EViews 12</li>
-            </ul>
-          </article>
+        <div class="hl-grid">
+          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/projects/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin-in hl-icon" aria-hidden="true"></i>
+            <h3>All projects</h3>
+            <p>Full project list on LinkedIn.</p>
+            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/certifications/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin-in hl-icon" aria-hidden="true"></i>
+            <h3>Certifications</h3>
+            <p>Courses and professional credentials.</p>
+            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/recommendations/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin-in hl-icon" aria-hidden="true"></i>
+            <h3>Recommendations</h3>
+            <p>What colleagues say about my work.</p>
+            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
         </div>
       </div>
     </section>
@@ -417,8 +410,8 @@
       <div class="container">
         <header class="section-head reveal">
           <span class="section-tag">03 — Career</span>
-          <h2 id="exp-title">Professional Experience</h2>
-          <p class="section-lead">Six roles across automation, analytics, and data processing — framed by outcomes, not tasks.</p>
+          <h2 id="exp-title">Professional experience</h2>
+          <p class="section-lead">Six roles across automation, analytics, and data processing, framed by outcomes rather than tasks.</p>
         </header>
 
         <ol class="timeline">
@@ -434,15 +427,15 @@
                 <div class="job-meta">
                   <span class="chip chip-live"><span class="dot"></span> Current</span>
                   <span class="job-date">Dec 2025 – Present</span>
-                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Cyberjaya / Putrajaya</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Cyberjaya / Putrajaya</span>
                 </div>
               </header>
               <ul class="job-points">
                 <li><strong>Diagnosed</strong> a manual handoff between operations and reporting teams costing an estimated <strong>~60% of task time</strong> per cycle, then <strong>proposed and delivered</strong> a Power Automate RPA workflow integrated with Power Query outputs.</li>
-                <li><strong>Automated daily and monthly Power BI reporting</strong> — replacing manual refreshes with scheduled pipelines serving <strong>5+ stakeholder teams</strong> across AU &amp; NZ with timely, accurate insights.</li>
-                <li><strong>Leading</strong> the migration of legacy Excel VBA-based solutions to the Microsoft Power Platform (target <strong>end Q1 2026</strong>) — improving scalability, security, and maintainability across <strong>~10 core processes</strong>.</li>
-                <li><strong>Partnered with operations teams</strong> to map business processes, identify automation opportunities, and implement end-to-end solutions that reduced turnaround time and operational risk.</li>
-                <li><strong>Championing continuous improvement</strong>: all solutions are documented, version-controlled, and structured for refinement — laying the foundation for <strong>CI/CD-like practices</strong> within the Power Platform environment.</li>
+                <li><strong>Automated daily and monthly Power BI reporting</strong>, replacing manual refreshes with scheduled pipelines serving <strong>5+ stakeholder teams</strong> across AU &amp; NZ.</li>
+                <li><strong>Leading</strong> the migration of legacy Excel VBA solutions to the Microsoft Power Platform across <strong>~10 core processes</strong>, improving scalability, security, and maintainability.</li>
+                <li><strong>Partnered with operations teams</strong> to map processes, identify automation opportunities, and implement end-to-end solutions that cut turnaround time and operational risk.</li>
+                <li><strong>Championing continuous improvement:</strong> solutions are documented, version-controlled, and structured for refinement, laying the foundation for <strong>CI/CD-style practices</strong> on the Power Platform.</li>
               </ul>
             </article>
           </li>
@@ -458,13 +451,13 @@
                 </div>
                 <div class="job-meta">
                   <span class="job-date">Feb 2025 – Nov 2025</span>
-                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Bandar Sunway</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bandar Sunway</span>
                 </div>
               </header>
               <ul class="job-points">
                 <li>Led audience analysis across <strong>AM/FM, DAB+, and digital platforms</strong> for Australia and New Zealand, delivering reach, TSL, and ratings metrics to stakeholders.</li>
                 <li>Integrated <strong>self-reported and passive PPM tracking data</strong> to improve sample accuracy and insight reliability across multi-source panels.</li>
-                <li>Built and maintained dashboards in <strong>Python, Power BI, Excel, and VBA</strong> — reducing reporting turnaround and supporting regional targeting decisions.</li>
+                <li>Built and maintained dashboards in <strong>Python, Power BI, Excel, and VBA</strong>, reducing reporting turnaround and supporting regional targeting decisions.</li>
                 <li>Segmented audiences by region, age, ethnicity, and lifestyle, and managed online sampling activation, quotas, and panel monitoring for <strong>representative respondent panels</strong>.</li>
               </ul>
             </article>
@@ -481,14 +474,14 @@
                 </div>
                 <div class="job-meta">
                   <span class="job-date">Nov 2022 – Jan 2025</span>
-                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Bandar Sunway</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bandar Sunway</span>
                 </div>
               </header>
               <ul class="job-points">
-                <li>Led <strong>ETL processes</strong> for large, multi-retailer datasets — transactions, barcodes, and pricing — using big data technologies (GRFE).</li>
-                <li>Built and optimized <strong>ETL pipelines</strong> to aggregate items and compute product-level metrics (quantity, total price), enabling downstream trend analysis and anomaly detection.</li>
+                <li>Led <strong>ETL processes</strong> for large, multi-retailer datasets (transactions, barcodes, pricing) using big data technologies.</li>
+                <li>Built and optimized <strong>ETL pipelines</strong> to aggregate items and compute product-level metrics, enabling downstream trend analysis and anomaly detection.</li>
                 <li>Automated data processing tasks with <strong>custom scripts</strong>, improving throughput and reducing manual error rates across daily operations.</li>
-                <li>Identified and implemented improvements in data validation and processing, enhancing the <strong>Consumer Information Platform (CIP)</strong> and SOP compliance across country teams.</li>
+                <li>Implemented improvements in data validation and processing, strengthening the <strong>Consumer Information Platform (CIP)</strong> and SOP compliance across country teams.</li>
               </ul>
             </article>
           </li>
@@ -504,13 +497,13 @@
                 </div>
                 <div class="job-meta">
                   <span class="job-date">Apr 2022 – Nov 2022</span>
-                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Putrajaya</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Putrajaya</span>
                 </div>
               </header>
               <ul class="job-points">
                 <li>Prepared documentation for the <strong>Income, Household Expenditure, and Basic Facilities Survey (HIES/BA)</strong> implementation.</li>
-                <li>Conducted monthly income and facilities data checks against state distribution parameters, ensuring <strong>accuracy and reliability</strong> of published indicators.</li>
-                <li>Compiled and updated social and economic indicators by subject and state, and produced <strong>statistical tabulations and HIES infographics</strong> for reporting and publicity.</li>
+                <li>Ran monthly income and facilities data checks against state distribution parameters, ensuring <strong>accuracy and reliability</strong> of published indicators.</li>
+                <li>Compiled social and economic indicators by subject and state, and produced <strong>statistical tabulations and HIES infographics</strong> for reporting and publicity.</li>
                 <li>Organized variables and designed layout records for <strong>StatsDW Development Phase II</strong>, and cleansed raw data from ministries and agencies.</li>
               </ul>
             </article>
@@ -527,13 +520,13 @@
                 </div>
                 <div class="job-meta">
                   <span class="job-date">Aug 2020 – Dec 2020</span>
-                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> Cyberjaya</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Cyberjaya</span>
                 </div>
               </header>
               <ul class="job-points">
                 <li>Supported manufacturing of specialized infrared thermometers for mosques across the state.</li>
                 <li>Installed small-scale electronics on PCBs and calibrated thermometers using <strong>Arduino</strong> tools for precise readings.</li>
-                <li>Performed calibration of laboratory equipment (e.g., fume hoods) to maintain accuracy, and contributed to R&amp;D brainstorming for innovation.</li>
+                <li>Calibrated laboratory equipment (e.g., fume hoods) to maintain accuracy, and contributed to R&amp;D brainstorming.</li>
               </ul>
             </article>
           </li>
@@ -549,13 +542,13 @@
                 </div>
                 <div class="job-meta">
                   <span class="job-date">Feb 2020 – Aug 2020</span>
-                  <span class="job-loc"><i class="fa-solid fa-location-dot"></i> KL Eco City</span>
+                  <span class="job-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> KL Eco City</span>
                 </div>
               </header>
               <ul class="job-points">
-                <li>Operated <strong>User Acceptance Testing (UAT)</strong> on takaful products, creating simulations to validate long-term viability.</li>
+                <li>Ran <strong>User Acceptance Testing (UAT)</strong> on takaful products, creating simulations to validate long-term viability.</li>
                 <li>Identified and corrected <strong>rounding errors in pricing calculations</strong>, improving accuracy in financial models.</li>
-                <li>Assisted in mobile app evaluation for App Store and Play Store releases, and performed profitability simulations using diverse assumptions.</li>
+                <li>Assisted in mobile app evaluation for App Store and Play Store releases, and ran profitability simulations under diverse assumptions.</li>
               </ul>
             </article>
           </li>
@@ -563,11 +556,105 @@
       </div>
     </section>
 
-    <!-- ============ EDUCATION ============ -->
-    <section id="education" class="section section-alt" aria-labelledby="edu-title">
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
       <div class="container">
         <header class="section-head reveal">
-          <span class="section-tag">04 — Education</span>
+          <span class="section-tag">04 — Toolkit</span>
+          <h2 id="skills-title">Skills</h2>
+          <p class="section-lead">30+ tools across 7 categories, always chosen to fit the problem rather than the other way around.</p>
+        </header>
+
+        <div class="skills-bento">
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Power Platform</h3>
+            <p class="skill-note">Workflow automation, apps, and governed data.</p>
+            <ul class="tag-list">
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-365-copilot/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Copilot Studio</li>
+              <li><img src="image/PowerApps_scalable.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power Apps</li>
+              <li><img src="image/Dataverse_scalable.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Dataverse</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-power-automate.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power Automate</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-sharepoint/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> SharePoint</li>
+            </ul>
+          </article>
+
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Programming</h3>
+            <p class="skill-note">Data wrangling, ETL, and modelling.</p>
+            <ul class="tag-list">
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/python/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Python</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/apache-spark/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> PySpark</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/pandas/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Pandas</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/numpy/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> NumPy</li>
+              <li><img src="https://raw.githubusercontent.com/scikit-learn/scikit-learn/refs/heads/main/doc/logos/scikit-learn-logo-without-subtitle.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Scikit-learn</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/polars/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Polars</li>
+              <li><i class="fa-solid fa-database" aria-hidden="true"></i> SQL</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/cplusplus/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> C++</li>
+            </ul>
+          </article>
+
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-robot" aria-hidden="true"></i> Automation</h3>
+            <p class="skill-note">Removing repetitive manual steps end to end.</p>
+            <ul class="tag-list">
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/selenium/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Selenium</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/uipath/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> UiPath</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-power-automate.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power Automate</li>
+            </ul>
+          </article>
+
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Visualization</h3>
+            <p class="skill-note">Dashboards stakeholders actually open.</p>
+            <ul class="tag-list">
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-power-bi/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Power BI</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tableau/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Tableau</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/seaborn/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Seaborn</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/matplotlib/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Matplotlib</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/plotly/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Plotly</li>
+            </ul>
+          </article>
+
+          <article class="skill-tile reveal">
+            <h3><i class="fa-brands fa-microsoft" aria-hidden="true"></i> Microsoft 365</h3>
+            <p class="skill-note">Where most business processes still live.</p>
+            <ul class="tag-list">
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-word/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Word</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Excel</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-powerpoint/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> PowerPoint</li>
+              <li><i class="fa-solid fa-terminal" aria-hidden="true"></i> VBA</li>
+              <li><i class="fa-solid fa-table" aria-hidden="true"></i> Power Query</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-office/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Office Script</li>
+            </ul>
+          </article>
+
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud</h3>
+            <p class="skill-note">Hosting data and pipelines.</p>
+            <ul class="tag-list">
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-cloud/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> GCP</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/azure-azure-a/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> Azure</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/amazon-web-services/default.svg" alt="" width="16" height="16" loading="lazy" decoding="async" /> AWS</li>
+            </ul>
+          </article>
+
+          <article class="skill-tile reveal">
+            <h3><i class="fa-solid fa-flask" aria-hidden="true"></i> Analysis tools</h3>
+            <p class="skill-note">Statistical and actuarial modelling.</p>
+            <ul class="tag-list">
+              <li><i class="fa-solid fa-chart-column" aria-hidden="true"></i> SAS Enterprise Miner</li>
+              <li><i class="fa-solid fa-chart-line" aria-hidden="true"></i> EViews 12</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="section" aria-labelledby="edu-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">05 — Education</span>
           <h2 id="edu-title">Education</h2>
         </header>
 
@@ -591,61 +678,23 @@
       </div>
     </section>
 
-    <!-- ============ HIGHLIGHTS ============ -->
-    <section id="highlights" class="section" aria-labelledby="hl-title">
-      <div class="container">
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section section-alt" aria-labelledby="contact-title">
+      <div class="container contact">
         <header class="section-head reveal">
-          <span class="section-tag">05 — Proof</span>
-          <h2 id="hl-title">Highlights</h2>
-          <p class="section-lead">Selected improvements and external profiles — full list on LinkedIn.</p>
+          <span class="section-tag">06 — Contact</span>
+          <h2 id="contact-title">Got a slow, manual, or error-prone process?</h2>
+          <p class="section-lead">Tell me where it hurts. I'll map it, size the opportunity, and tell you honestly whether automation is the right fix.</p>
         </header>
-
-        <!-- Inline project cards -->
-        <div class="project-grid">
-          <article class="project-card reveal">
-            <span class="project-tag">Process improvement · AIA</span>
-            <h3>VBA → Power Platform Migration</h3>
-            <p>Diagnosed legacy Excel VBA workflows causing manual handoffs across teams, proposed a Power Automate + Power Query + Power BI replacement, and am leading the migration targeting Q1 2026 — for improved scalability, auditability, and security.</p>
-            <ul class="project-stack">
-              <li>Power Automate</li>
-              <li>Power Query</li>
-              <li>Power BI</li>
-              <li>SharePoint</li>
-            </ul>
-          </article>
-
-          <article class="project-card reveal">
-            <span class="project-tag">Analytics · GfK</span>
-            <h3>AU &amp; NZ Audience Measurement</h3>
-            <p>Delivered cross-platform audience insights (AM/FM, DAB+, digital) integrating e-diaries, surveys, and wearable PPM data — powering reach, TSL, and ratings dashboards for stakeholders across two markets.</p>
-            <ul class="project-stack">
-              <li>Python</li>
-              <li>Power BI</li>
-              <li>VBA</li>
-              <li>Segmentation</li>
-            </ul>
-          </article>
-        </div>
-
-        <!-- External links -->
-        <div class="hl-grid">
-          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/projects/" target="_blank" rel="noopener">
-            <i class="fa-brands fa-linkedin-in hl-icon"></i>
-            <h3>All Projects</h3>
-            <p>Full project list on LinkedIn.</p>
-            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="mailto:dfahim7@gmail.com?subject=Process%20improvement%20conversation">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me
           </a>
-          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/certifications/" target="_blank" rel="noopener">
-            <i class="fa-brands fa-linkedin-in hl-icon"></i>
-            <h3>Certifications</h3>
-            <p>Courses and professional credentials.</p>
-            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/danialfahim/" target="_blank" rel="me noopener">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> Connect on LinkedIn
           </a>
-          <a class="hl-card reveal" href="https://www.linkedin.com/in/danialfahim/details/recommendations/" target="_blank" rel="noopener">
-            <i class="fa-brands fa-linkedin-in hl-icon"></i>
-            <h3>Recommendations</h3>
-            <p>What colleagues say about my work.</p>
-            <span class="hl-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          <a class="btn btn-ghost" href="tel:+60183445083">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> +60 18-344 5083
           </a>
         </div>
       </div>
@@ -656,22 +705,68 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark">D</span>
+        <span class="brand-mark">DF</span>
         <div>
-          <p class="footer-name">Danial Fahim Abdullah Fakri</p>
+          <p class="footer-name">Danial Fahim Bin Abdullah Fakri</p>
           <p class="footer-tag">Process Automation · Continuous Improvement · Business Impact</p>
         </div>
       </div>
 
-      <a class="btn btn-primary" href="DANIAL FAHIM BIN ABDULLAH FAKRI RESUME 2026.pdf" download>
-        <i class="fa-solid fa-file-arrow-down"></i> Download Resume (PDF)
+      <a class="btn btn-primary" href="Danial-Fahim-Resume-2026.pdf" download>
+        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download resume (PDF)
       </a>
 
       <p class="footer-meta">
-        &copy; <span id="year"></span> Danial Fahim · Hosted on <i class="fa-brands fa-github"></i> GitHub Pages · Last updated <time datetime="2026-01">January 2026</time>
+        &copy; <span id="year">2026</span> Danial Fahim · Hosted on <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Pages · Last updated <time datetime="2026-12">December 2026</time>
       </p>
     </div>
   </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Quick actions (Ctrl/Cmd + K, or "/") -->
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Quick actions" hidden>
+    <div class="palette-backdrop" id="paletteBackdrop"></div>
+    <div class="palette-box">
+      <div class="palette-search">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="paletteInput" type="text" placeholder="Jump to a section or run an action…"
+               autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true"
+               aria-controls="paletteList" aria-autocomplete="list" aria-label="Search quick actions" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox" aria-label="Actions"></ul>
+      <p class="palette-empty" id="paletteEmpty" hidden>No matching actions.</p>
+    </div>
+  </div>
+
+  <!-- Side assistant -->
+  <button class="chat-fab" id="chatFab" type="button" aria-label="Ask about Danial" aria-controls="chat" aria-expanded="false">
+    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+    <span class="chat-fab-label">Ask about me</span>
+  </button>
+
+  <aside class="chat" id="chat" aria-label="Ask about Danial" inert>
+    <header class="chat-head">
+      <div class="chat-avatar" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div class="chat-titles">
+        <p class="chat-title">Ask about Danial</p>
+        <p class="chat-sub" id="chatSub">Quick answers from this page</p>
+      </div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close assistant">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+    <div class="chat-chips" id="chatChips" aria-label="Suggested questions"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <label class="sr-only" for="chatInput">Your question</label>
+      <input id="chatInput" type="text" placeholder="Ask about experience, skills, contact…" maxlength="200" />
+      <button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+    </form>
+  </aside>
 
   <script src="script.js" defer></script>
 </body>
