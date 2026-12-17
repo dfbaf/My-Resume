@@ -412,6 +412,29 @@ h1, h2, h3, h4 {
 }
 .hero-sub strong { color: var(--text); font-weight: 600; }
 
+/* "Currently" line */
+.hero-now {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem;
+  font-size: .92rem;
+  color: var(--text-muted);
+  padding: .55rem .9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  max-width: 70ch;
+}
+.hero-now-label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -825,8 +848,60 @@ h1, h2, h3, h4 {
 .edu-card p { font-size: .9rem; color: var(--text-muted); }
 
 /* =========================================================
-   Highlights
+   Highlights — inline project cards + external links
    ========================================================= */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1.6rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform var(--t-med), border-color var(--t-med), box-shadow var(--t-med);
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+.project-tag {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .2rem;
+}
+.project-card h3 { font-size: 1.1rem; }
+.project-card p { font-size: .9rem; color: var(--text-muted); }
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .5rem;
+  padding: 0;
+}
+.project-stack li {
+  padding: .25rem .65rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: .74rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 .hl-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -905,6 +980,7 @@ h1, h2, h3, h4 {
 .footer-tag { font-size: .82rem; color: var(--text-muted); }
 .footer-meta { font-size: .82rem; color: var(--text-dim); }
 .footer-meta i { color: var(--text-muted); }
+.footer-meta time { color: var(--text-muted); }
 
 /* =========================================================
    Reveal animation
@@ -967,7 +1043,7 @@ h1, h2, h3, h4 {
   .timeline { padding-left: 1.25rem; }
   .timeline-dot { left: -1.25rem; width: 12px; height: 12px; }
   .timeline::before { left: 5px; }
-  .card, .skill-tile, .job-card, .edu-card, .hl-card { padding: 1.15rem; }
+  .card, .skill-tile, .job-card, .edu-card, .hl-card, .project-card { padding: 1.15rem; }
 }
 
 /* =========================================================
@@ -1018,4 +1094,54 @@ h1, h2, h3, h4 {
    ========================================================= */
 @media (max-width: 1100px) {
   .float-tools { display: none; }
+}
+
+/* =========================================================
+   Print stylesheet — clean one-column PDF export
+   ========================================================= */
+@media print {
+  :root {
+    --bg: #fff;
+    --bg-alt: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --text: #111;
+    --text-muted: #333;
+    --text-dim: #555;
+    --border: #ddd;
+    --border-strong: #bbb;
+    --accent: #0c8bdf;
+  }
+  .site-header,
+  .float-tools,
+  .marquee,
+  .hero-glow,
+  .hero-cta,
+  .social-row,
+  .hero-now,
+  .theme-toggle,
+  .nav-toggle,
+  .site-footer .btn,
+  .hl-grid,
+  .skip-link {
+    display: none !important;
+  }
+  body { background: #fff; color: #111; }
+  .hero, .section { padding: 1rem 0; }
+  .section-alt { background: #fff; }
+  .card, .skill-tile, .job-card, .edu-card, .project-card, .hl-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    break-inside: avoid;
+  }
+  .timeline::before, .timeline-dot { display: none; }
+  .timeline { padding-left: 0; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { color: #111; text-decoration: underline; }
+}
+
+.btn.is-copied {
+  border-color: var(--success);
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
 }
