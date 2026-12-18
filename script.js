@@ -31,7 +31,30 @@
   setTheme(root.getAttribute('data-theme') || 'dark', false);
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+
+      // Reduced motion: switch immediately
+      if (reduceMotion) { setTheme(next, true); return; }
+
+      // Modern browsers: the new theme grows out of the button as a circle
+      if (document.startViewTransition) {
+        var r = themeBtn.getBoundingClientRect();
+        var x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var rad = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        var vt = document.startViewTransition(function () { setTheme(next, true); });
+        vt.ready.then(function () {
+          root.animate(
+            { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(function () {});
+        return;
+      }
+
+      // Fallback: smooth colour cross-fade
+      root.classList.add('theme-anim');
+      setTheme(next, true);
+      setTimeout(function () { root.classList.remove('theme-anim'); }, 600);
     });
   }
   // Follow system changes only if the visitor never chose manually
@@ -111,10 +134,7 @@
         if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(function (el, i) {
-      el.style.transitionDelay = Math.min((i % 4) * 70, 210) + 'ms';
-      io.observe(el);
-    });
+    reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
@@ -268,11 +288,11 @@
         for (j = i + 1; j < pts.length; j++) {
           q = pts[j]; dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
           if (d2 < LINK * LINK) {
-            ctx.globalAlpha = (1 - Math.sqrt(d2) / LINK) * 0.28;
+            ctx.globalAlpha = (1 - Math.sqrt(d2) / LINK) * 0.22;
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
-        ctx.globalAlpha = 0.7;
+        ctx.globalAlpha = 0.6;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -330,7 +350,7 @@
 
   /* ---------- Card spotlight ---------- */
   if (fine) {
-    $$('.card, .case, .job-card, .skill-tile, .edu-card, .hl-card').forEach(function (el) {
+    $$('.case, .skill-tile').forEach(function (el) {
       el.classList.add('spot');
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
@@ -357,7 +377,7 @@
   /* ---------- Shared page facts (read from the page, not hardcoded) ---------- */
   var copyBtn = $('#copyEmail');
   var EMAIL = copyBtn ? (copyBtn.getAttribute('data-email') || '') : '';
-  var RESUME = 'Danial-Fahim-Resume-2026.pdf';
+  var RESUME = encodeURI('DANIAL FAHIM BIN ABDULLAH FAKRI RESUME 2026.pdf');
   function openUrl(u) { window.open(u, '_blank', 'noopener'); }
   function downloadResume() {
     var a = document.createElement('a'); a.href = RESUME; a.download = '';
@@ -639,5 +659,79 @@
     chat.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { closeChat(); fab.focus({ preventScroll: true }); }
     });
+  }
+})();
+
+/* ==========================================================
+   Hero demo: one reporting workflow, manual vs automated.
+   Starts manual, then flips itself to automated once so the
+   point lands without a click. Any click on the switch wins.
+   ========================================================== */
+(function () {
+  'use strict';
+
+  var pipe = document.getElementById('pipe');
+  if (!pipe) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btns = Array.prototype.slice.call(pipe.querySelectorAll('.seg button'));
+  var timeEl = document.getElementById('pipeTime');
+  var stepsEl = document.getElementById('pipeSteps');
+  var status = document.getElementById('pipeStatus');
+
+  var STATE = {
+    manual: { time: 100, steps: 2, msg: 'Manual workflow: two manual steps and full task time per cycle.' },
+    auto:   { time: 40,  steps: 0, msg: 'Automated workflow: no manual steps, about 40% of the task time per cycle (internal estimate).' }
+  };
+  var shown = { time: 100, steps: 2 };
+  var raf = 0, timer = 0, touched = false;
+
+  function fmtTime(v) { return (v < 100 ? '~' : '') + Math.round(v) + '%'; }
+
+  function tween(to) {
+    cancelAnimationFrame(raf);
+    var from = { time: shown.time, steps: shown.steps };
+    if (reduce) {
+      shown.time = to.time; shown.steps = to.steps;
+      timeEl.textContent = fmtTime(to.time); stepsEl.textContent = String(to.steps);
+      return;
+    }
+    var t0 = null, dur = 900;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      shown.time = from.time + (to.time - from.time) * e;
+      shown.steps = from.steps + (to.steps - from.steps) * e;
+      timeEl.textContent = fmtTime(shown.time);
+      stepsEl.textContent = String(Math.round(shown.steps));
+      if (p < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+
+  function setMode(mode) {
+    if (pipe.getAttribute('data-state') === mode) return;
+    pipe.setAttribute('data-state', mode);
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)); });
+    tween(STATE[mode]);
+    if (status) status.textContent = STATE[mode].msg;
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      touched = true; clearTimeout(timer);
+      setMode(b.getAttribute('data-mode'));
+    });
+  });
+
+  if (!reduce) {
+    var go = function () { timer = setTimeout(function () { if (!touched) setMode('auto'); }, 3000); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es, obs) {
+        if (es[0].isIntersecting) { obs.disconnect(); go(); }
+      }, { threshold: 0.5 });
+      io.observe(pipe);
+    } else { go(); }
   }
 })();
